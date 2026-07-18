@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trip Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏆 Trip Scoreboard</h1>
+    
+    <div id="leaderboard-section">
+      <h2>Current Standings</h2>
+      <table id="leaderboard">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Team</th>
+            <th>Total Points</th>
+          </tr>
+        </thead>
+        <tbody id="board-body">
+          <!-- Javascript will put teams here -->
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <div id="admin-section">
+      <h2>Add Game Results</h2>
+      <p>Type the rank (1 to 6) each team got. For ties, give them the same rank (e.g., two teams got 2nd place, type "2" for both). Type "0" if they were disqualified.</p>
+      
+      <div id="team-inputs">
+        <!-- Javascript will put input boxes here -->
+      </div>
+      <button onclick="saveGame()">Save Game Scores</button>
+      <button onclick="clearData()" style="background: red; margin-top: 20px;">Reset All Data</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
