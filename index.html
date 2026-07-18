@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>KYC Ops - Score Board</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -10,13 +11,12 @@
     <h1>🏆 KYC Ops - Score Board</h1>
     
     <div id="leaderboard-section">
-      <h2>Current Standings</h2>
       <table id="leaderboard">
         <thead>
           <tr>
             <th>Rank</th>
             <th>Team</th>
-            <th>Total Points</th>
+            <th>Total</th>
           </tr>
         </thead>
         <tbody id="board-body">
@@ -28,26 +28,26 @@
     <hr>
 
     <div id="admin-section">
-      <h2>Add Game Results</h2>
-      
       <div class="controls-row">
         <div class="rank-indicator">
-          Assigning Rank: 
+          Rank: 
           <button onclick="adjustRank(-1)" class="small-btn">-</button> 
           <span id="current-rank-display">1</span> 
           <button onclick="adjustRank(1)" class="small-btn">+</button>
         </div>
-        <button onclick="undoLastClick()" class="undo-btn">↩ Undo Last</button>
+        <button onclick="undoLastClick()" class="undo-btn">↩ Undo</button>
       </div>
       
-      <p class="hint">Click a team to assign the current rank. For a tie, use the "-" button before clicking the tied team. Leave unclicked for DNF (0 pts).</p>
+      <p class="hint">Click a team to assign rank. Use "-" for ties.</p>
       
       <div id="team-grid" class="team-grid">
         <!-- Javascript will inject team buttons here -->
       </div>
       
-      <button onclick="saveGame()" class="save-btn">Save Game Scores</button>
-      <button id="reset-btn" onclick="clearData()" class="reset-btn">Reset All Data</button>
+      <div class="action-buttons">
+        <button onclick="saveGame()" class="save-btn">Save Scores</button>
+        <button id="reset-btn" onclick="clearData()" class="reset-btn">Reset</button>
+      </div>
     </div>
   </div>
 
