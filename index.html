@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Trip Leaderboard</title>
+  <title>KYC Ops - Score Board</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1>🏆 Trip Scoreboard</h1>
+    <h1>🏆 KYC Ops - Score Board</h1>
     
     <div id="leaderboard-section">
       <h2>Current Standings</h2>
@@ -29,13 +29,25 @@
 
     <div id="admin-section">
       <h2>Add Game Results</h2>
-      <p>Type the rank (1 to 6) each team got. For ties, give them the same rank (e.g., two teams got 2nd place, type "2" for both). Type "0" if they were disqualified.</p>
       
-      <div id="team-inputs">
-        <!-- Javascript will put input boxes here -->
+      <div class="controls-row">
+        <div class="rank-indicator">
+          Assigning Rank: 
+          <button onclick="adjustRank(-1)" class="small-btn">-</button> 
+          <span id="current-rank-display">1</span> 
+          <button onclick="adjustRank(1)" class="small-btn">+</button>
+        </div>
+        <button onclick="undoLastClick()" class="undo-btn">↩ Undo Last</button>
       </div>
-      <button onclick="saveGame()">Save Game Scores</button>
-      <button onclick="clearData()" style="background: red; margin-top: 20px;">Reset All Data</button>
+      
+      <p class="hint">Click a team to assign the current rank. For a tie, use the "-" button before clicking the tied team. Leave unclicked for DNF (0 pts).</p>
+      
+      <div id="team-grid" class="team-grid">
+        <!-- Javascript will inject team buttons here -->
+      </div>
+      
+      <button onclick="saveGame()" class="save-btn">Save Game Scores</button>
+      <button id="reset-btn" onclick="clearData()" class="reset-btn">Reset All Data</button>
     </div>
   </div>
 
